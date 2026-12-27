@@ -1,0 +1,33 @@
+{
+  "folders": [{ "path": "." }],
+  "settings": {
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "python.testing.unittestEnabled": true,
+    "python.testing.unittestArgs": ["-v", "-s", "tests", "-p", "test_*.py"],
+    "python.testing.pytestEnabled": false,
+    "python.analysis.extraPaths": ["./src"],
+    "search.exclude": { "**/data/**": true, "**/checkpoints/**": true }
+  },
+  "extensions": {
+    "recommendations": ["openai.chatgpt", "ms-python.python"]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "RetailFlow: Run setup checks",
+        "type": "process",
+        "command": "python3",
+        "args": ["-B", "-m", "unittest", "discover", "-s", "tests", "-v"],
+        "windows": {
+          "command": "py",
+          "args": ["-3", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]
+        },
+        "options": { "cwd": "${workspaceFolder}" },
+        "problemMatcher": [],
+        "group": { "kind": "test", "isDefault": true }
+      }
+    ]
+  }
+}
