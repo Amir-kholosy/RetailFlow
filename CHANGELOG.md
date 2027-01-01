@@ -1,5 +1,11 @@
 # Changelog
 
+
+## Phase 2 · Olist source analysis
+
+- Profiled the nine Olist v2 files, checked candidate keys and measured unmatched records.
+- Added the source ERD, metric rules and a worked example of double counting.
+- Prioritized local object storage to keep AWS spending at zero.
 ## Phase 1 · Windows compatibility
 
 - Pass paths directly to Git so Windows line endings cannot change ignore checks.

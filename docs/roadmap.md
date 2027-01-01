@@ -4,10 +4,10 @@
 
 | Phase | Work | Evidence of completion |
 | --- | --- | --- |
-| 01 | Repository and workspace | The offline checks pass in a clean checkout and the milestone is on GitHub. |
-| 02 | Business requirements and sources | Document the source license, table grains, keys and metric definitions with a worked example. |
+| 01 · Done | Repository and workspace | The offline checks pass in a clean checkout and the milestone is on GitHub. |
+| 02 · Done | Business requirements and sources | Document the source license, table grains, keys and metric definitions with a worked example. |
 | 03 | Docker infrastructure | Start local services from a clean environment and verify connectivity. |
-| 04 | AWS foundation | Verify access to intended S3 locations and document costs and cleanup. |
+| 04 | Local S3-compatible storage | Verify local storage and cleanup. AWS remains optional with a zero-spend budget. |
 | 05 | Batch ingestion | A second extract handles new and changed records without duplicating orders. |
 | 06 | Streaming | Recover a Kafka consumer from a Spark checkpoint and inspect a replay. |
 | 07 | Data lake | Reconcile raw, accepted and rejected records in Bronze and Silver. |
@@ -27,7 +27,7 @@ Suppose order A has three items and two payments, one for 70 and one for 30 in t
 - If the source has no update timestamp, how can a later run detect changed records?
 - Which funnel metrics require simulated browsing sessions?
 
-Record the decisions after inspecting the source. The Olist Brazilian e-commerce dataset is a candidate. Keep source files local and publish only supported findings and permitted samples.
+Record the decisions after inspecting the source. See the [Olist source analysis](source-model.md) and [metric definitions](metrics.md). Keep source files local and publish only supported findings and permitted samples.
 
 ## Working rhythm
 

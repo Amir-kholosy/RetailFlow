@@ -1,16 +1,19 @@
 # RetailFlow
 
-**Retail data engineering · Batch and streaming on AWS**
+**Retail data engineering · Batch and streaming · Local development**
 
 An order can have three items and two payments. A direct join produces six rows. How do we show the amount paid once, even if a job also replays the order?
 
 RetailFlow will combine retail transactions and simulated shopping events to answer questions about sales, delivery and conversion. The project starts with the grain of each record and follows it from ingestion to a dashboard.
 
-**Phase 1** · Project setup and offline checks are ready. The data pipelines and cloud resources are planned.
+**Phase 2** · [Source ERD and keys](docs/source-model.md) · [Nine-file profile](docs/olist-profile.md) · [Business metrics](docs/metrics.md)
 
 [Quick start](#quick-start) · [Architecture](#target-architecture) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
 
 ## Target architecture
+
+Development will use local S3-compatible storage with a zero AWS budget. The diagram shows an optional AWS deployment.
+
 
 ![Planned path from order batches and Kafka events through S3 and Spark to dbt and Power BI](docs/architecture.svg)
 
@@ -62,4 +65,4 @@ Local overrides can go in `.env` using [.env.example](.env.example) as a startin
 
 ## Next milestone
 
-[Phase 2](docs/roadmap.md) will evaluate the Olist dataset, define what one row represents in each source and decide which measures the data supports. Customer browsing events will be simulated and labeled separately.
+[Phase 3](docs/roadmap.md) will set up local Docker services. No AWS resources are required.
