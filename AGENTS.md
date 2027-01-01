@@ -17,7 +17,7 @@ retail example and a check he can repeat in the VS Code terminal.
 ## Verification and Git
 
 - Run the setup suite from the repository root. On Windows use
-  `py -3 -B -m unittest discover -s tests -v`. On Linux use
+  `python -B -m unittest discover -s tests -v`. On Linux use
   `python3 -B -m unittest discover -s tests -v`. Run affected component tests too.
 - Stage only milestone files. Read `git diff --cached` and run
   `git diff --cached --check` before a conventional commit such as

@@ -21,8 +21,8 @@
         "command": "python3",
         "args": ["-B", "-m", "unittest", "discover", "-s", "tests", "-v"],
         "windows": {
-          "command": "py",
-          "args": ["-3", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]
+          "command": "python",
+          "args": ["-B", "-m", "unittest", "discover", "-s", "tests", "-v"]
         },
         "options": { "cwd": "${workspaceFolder}" },
         "problemMatcher": [],

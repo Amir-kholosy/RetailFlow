@@ -54,9 +54,10 @@ class SetupChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / ".gitignore").write_bytes((ROOT / ".gitignore").read_bytes())
             subprocess.run(["git", "init", "-q"], cwd=folder, check=True)
+            # Pass paths directly to avoid Windows CRLF translation on stdin.
+            paths = sorted(cases | {".env.example", "README.md"})
             result = subprocess.run(
-                ["git", "check-ignore", "--no-index", "--stdin"],
-                input="\n".join(sorted(cases | {".env.example", "README.md"})) + "\n",
+                ["git", "check-ignore", "--no-index", "--", *paths],
                 text=True, capture_output=True, cwd=folder, check=True,
             )
         self.assertEqual(set(result.stdout.splitlines()), cases)

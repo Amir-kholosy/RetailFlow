@@ -29,13 +29,13 @@ Phase 1 needs Git and Python 3.10 or newer. The checks use the standard library.
 From an extracted ZIP, open PowerShell inside the folder containing this README. From a GitHub checkout, use the root of your clone. Run the checks and open the workspace.
 
 ```powershell
-py -3 -B -m unittest discover -s tests -v
+python -B -m unittest discover -s tests -v
 code RetailFlow.code-workspace
 ```
 
-If the Python launcher is missing, use `python` in place of `py -3`. If the `code` command is unavailable, open the workspace file from **File → Open Workspace from File** in VS Code.
+If the `code` command is unavailable, open the workspace file from **File → Open Workspace from File** in VS Code.
 
-Inside VS Code, use **Terminal → Run Task → RetailFlow: Run setup checks** to repeat the checks. If the Windows launcher is unavailable, use the terminal command above with `python`.
+Inside VS Code, use **Terminal → Run Task → RetailFlow: Run setup checks** to repeat the checks.
 
 ### Linux or macOS
 
